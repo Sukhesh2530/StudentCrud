@@ -4,33 +4,81 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Blogs</title>
+    <title>Student Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
 </head>
 
 <body>
     <header th:replace="~{fragments/header :: header}"></header>
 
-    <div class="container">
+    <div class="container-fluid mt-5">
 
-        <div class="row col-12 m-0 border-bottom fs-1 mb-5">
-            Latest Blogs
+        <div class="row col-12 m-0 border-bottom fs-1 mb-5 d-flex justify-content-between align-items-center">
+            <div>Student Management System</div>
+            <div>
+                <a href="/student-create" class="btn btn-success btn-lg">
+                    <i class="fa-solid fa-plus"></i> Add New Student
+                </a>
+            </div>
         </div>
 
-        <div th:each="blog : ${blogs}" class="row border shadow p-3 mb-5 bg-body rounded">
-            <div class="col-12 fs-2" th:text="${blog.title}">
-            </div>
-            <div class="col-12" th:text="${blog.content}">
-            </div>
-            <div class="float-end">
-                <a th:href="@{'/blog-view/'+ ${blog.id}}" class="btn btn-sm btn-primary">Read More</a>
-                <a th:href="@{'/blog-edit/'+ ${blog.id}}" class="btn btn-sm btn-warning">Edit Blog</a>
-                <a th:href="@{'/blog-delete/'+ ${blog.id}}" class="btn btn-sm btn-danger">Delete Blog</a>
-            </div>
+        <div th:if="${#lists.isEmpty(students)}" class="alert alert-info" role="alert">
+            <i class="fa-solid fa-info-circle"></i> No students found. <a href="/student-create">Add a new student</a>
+        </div>
+
+        <div th:if="not ${#lists.isEmpty(students)}" class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Phone Number</th>
+                        <th>GPA</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.id}"></td>
+                        <td th:text="${student.name}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td th:text="${student.age}"></td>
+                        <td th:text="${student.dateOfBirth}"></td>
+                        <td th:text="${student.gender}"></td>
+                        <td th:text="${student.phoneNumber}"></td>
+                        <td th:text="${student.gpa}"></td>
+                        <td>
+                            <span th:if="${student.isActive}" class="badge bg-success">Active</span>
+                            <span th:if="not ${student.isActive}" class="badge bg-danger">Inactive</span>
+                        </td>
+                        <td>
+                            <a th:href="@{'/student-view/'+ ${student.id}}" class="btn btn-sm btn-info" title="View Details">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <a th:href="@{'/student-edit/'+ ${student.id}}" class="btn btn-sm btn-warning" title="Edit Student">
+                                <i class="fa-solid fa-edit"></i>
+                            </a>
+                            <a th:href="@{'/student-delete/'+ ${student.id}}" class="btn btn-sm btn-danger" title="Delete Student" onclick="return confirm('Are you sure you want to delete this student?');">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
     </div>

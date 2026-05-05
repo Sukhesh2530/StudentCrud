@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Management | Student Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="container mt-5">
+      <div class="border p-4 bg-light rounded">
+        <h1 class="mb-4">Student Details</h1>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <h5 class="text-muted">Name</h5>
+            <p class="fs-5" th:text="${student.name}"></p>
+          </div>
+          <div class="col-md-6">
+            <h5 class="text-muted">Email</h5>
+            <p class="fs-5" th:text="${student.email}"></p>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <h5 class="text-muted">Age</h5>
+            <p class="fs-5" th:text="${student.age}"></p>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-muted">Date of Birth</h5>
+            <p class="fs-5" th:text="${student.dateOfBirth}"></p>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-muted">Gender</h5>
+            <p class="fs-5" th:text="${student.gender}"></p>
+          </div>
+          <div class="col-md-3">
+            <h5 class="text-muted">GPA</h5>
+            <p class="fs-5" th:text="${student.gpa}"></p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <h5 class="text-muted">Phone Number</h5>
+            <p class="fs-5" th:text="${student.phoneNumber}"></p>
+          </div>
+          <div class="col-md-6">
+            <h5 class="text-muted">Status</h5>
+            <p class="fs-5">
+              <span th:if="${student.isActive}" class="badge bg-success">Active</span>
+              <span th:if="not ${student.isActive}" class="badge bg-danger">Inactive</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="float-end gap-2">
+          <a th:href="@{'/student-edit/'+ ${student.id}}" class="btn btn-warning">
+            <i class="fa-solid fa-edit"></i> Edit
+          </a>
+          <a th:href="@{'/student-delete/'+ ${student.id}}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this student?');">
+            <i class="fa-solid fa-trash"></i> Delete
+          </a>
+          <a href="/" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
+
